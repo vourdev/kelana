@@ -1,5 +1,5 @@
 /**
- * Tripzo — shared site script (index.html + destination.html).
+ * Kelana — shared site script (index.html + destination.html).
  *
  * Modules:
  *  1. Mobile navigation menu

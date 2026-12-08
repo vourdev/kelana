@@ -1,5 +1,5 @@
 /**
- * Tripzo — destination gallery page.
+ * Kelana — destination gallery page.
  *
  * Reads ?place=<key> from the URL, loads that destination from
  * assets/data/data.json, and renders its images in a masonry grid
@@ -14,12 +14,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!titleEl || !gridEl) return;
 
   function showError(message) {
-    console.error(`[Tripzo] ${message}`);
+    console.error(`[Kelana] ${message}`);
     loadingEl.hidden = true;
     titleEl.hidden = true;
     titleEl.nextElementSibling?.setAttribute("hidden", "");
     errorEl.hidden = false;
-    document.title = "Tripzo - Destination not found";
+    document.title = "Kelana - Destination not found";
   }
 
   // data.json links full-size Pexels originals (several MB each).
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderGallery(destination) {
-    document.title = `Tripzo - ${destination.title}`;
+    document.title = `Kelana - ${destination.title}`;
     titleEl.textContent = destination.title;
 
     const fragment = document.createDocumentFragment();
@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
           "beforeend",
           '<i class="ri-image-line" aria-hidden="true"></i>'
         );
-        console.warn(`[Tripzo] Failed to load image: ${url}`);
+        console.warn(`[Kelana] Failed to load image: ${url}`);
       });
 
       img.src = optimizeUrl(url);
