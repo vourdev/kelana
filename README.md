@@ -1,3 +1,11 @@
+# Kelana — travel landing page
+
+Kelana (from the Indonesian *berkelana*, "to wander") is a responsive travel agency site in vanilla HTML, CSS and JS. It has a video hero, a bento destination grid, live filtering and search, an FAQ accordion, and a destination gallery driven by JSON.
+
+- Brand guide: [docs/BRAND.md](docs/BRAND.md)
+- Image and video sources and licenses: [docs/ASSETS.md](docs/ASSETS.md)
+- Layout refinement notes and QA: [docs/REFINEMENT.md](docs/REFINEMENT.md)
+
 ## 🚀 Recommended For
 This project is built to be a production-ready codebase, ideal for:
 
@@ -45,7 +53,7 @@ This project is built to be a production-ready codebase, ideal for:
 This structure helps you navigate the project files for customization.
 
 ```bash
-Tripzo-Travel-Agency/
+Kelana/
 ├── index.html            # Main Landing Page
 ├── destination.html      # Dynamic Gallery Page (for specific destinations)
 ├── assets/
@@ -57,10 +65,15 @@ Tripzo-Travel-Agency/
 │   ├── data/
 │   │   └── data.json     # Data file for all destination images
 │   └── images/           # All project-specific images/videos
+├── scripts/
+│   └── check-rebrand.mjs # Guard: layout structure, brand strings, asset sizes and licenses
 └── docs/
+    ├── BRAND.md          # Brand guide (logo, palette, type, photography)
+    ├── ASSETS.md         # Source, author and license of every image/video
     ├── REFINEMENT.md     # Layout refinements, design tokens, QA, limitations
-    └── screenshots/      # Reference vs build screenshots (desktop/tablet/mobile)
+    └── screenshots/      # Reference, build and rebrand screenshots
 ```
 
 Run locally with `python3 -m http.server 5173` and open http://127.0.0.1:5173/ (the destination page needs http to fetch `data.json`).
 
+Check the brand and layout guard with `node scripts/check-rebrand.mjs` (Node 18+, no dependencies).

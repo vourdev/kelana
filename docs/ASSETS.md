@@ -17,7 +17,7 @@ Stock comes from [Pexels](https://www.pexels.com/license/): free for commercial 
 | `berlin.jpg` | A beautiful capture of the Berlin Cathedral showcasing its architectural grandeur against a vibrant sky | https://www.pexels.com/photo/high-rise-building-65567/ | Serkan Göktay | Pexels License (free commercial use, no attribution required) |
 | `london.jpg` | Stunning aerial photo of Big Ben and Houses of Parliament in London at dusk | https://www.pexels.com/photo/aerial-view-of-westminster-and-big-ben-in-london-39473887/ | Blesson Poulose | Pexels License (free commercial use, no attribution required) |
 | `wuhan.jpg` | Silhouette of a bridge in Wuhan, China, at sunset with skyline in the background | https://www.pexels.com/photo/sunset-view-of-wuhan-bridge-silhouette-36267209/ | 颖 徐 | Pexels License (free commercial use, no attribution required) |
-| `testimonial-place-tokyo.jpg` | A vibrant street in Tokyo, Japan, adorned with colorful banners and signs, capturing the lively city atmosphere | https://www.pexels.com/photo/street-of-tokyo-decorated-with-olympic-posters-8247034/ | SHIYOUNG LEE | Pexels License (free commercial use, no attribution required) |
+| `testimonial-place-bali.jpg` | Lush rice terraces of Bali with a view of a distant mountain (4:5 crop) | https://www.pexels.com/photo/scenic-rice-terraces-in-bali-s-lush-greenery-29989223/ | Stijn Dijkstra | Pexels License (free commercial use, no attribution required) |
 
 ## Video and derived images
 

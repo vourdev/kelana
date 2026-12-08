@@ -1,5 +1,7 @@
 # Tripzo: Reconstruction & Layout Refinement
 
+> **Rebranded to Kelana on 2026-12-08.** This document records the original Tripzo reconstruction. For the current identity see [BRAND.md](BRAND.md); for image sources see [ASSETS.md](ASSETS.md).
+
 This rebuild recreates the reference site, https://tripzo-yt.netlify.app/, from the supplied assets. The visual identity is unchanged. The work went into layout proportions, consistency and behaviour.
 
 **Category A (kept as-is):** brand, theme, color palette, typography (Boldonse + Inter + Georgia quote), original photos and video, content hierarchy, component identity.
