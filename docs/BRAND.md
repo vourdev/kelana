@@ -2,7 +2,7 @@
 
 **Kelana** comes from the Indonesian *berkelana*, "to wander". Tagline: **Wander further.**
 
-The site was rebranded from the Tripzo template on 2026-12-08. The layout structure is unchanged. `scripts/check-rebrand.mjs` checks that against commit `b95be2a`.
+The site was rebranded from the Tripzo template on 2026-12-08. The layout structure is unchanged. `scripts/check-rebrand.mjs` compares the HTML element tree (tags, classes, ids, nesting) of both pages with commit `b95be2a`. It does not check CSS.
 
 ## Logo
 

@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const BASELINE = join(ROOT, "scripts/structure-baseline.json");
@@ -29,17 +29,35 @@ function walk(dir) {
   });
 }
 
-// Body only; ignore text, src, alt, href, aria-label, style, data-* values.
-function fingerprint(html) {
-  const body = html.slice(html.indexOf("<body"), html.lastIndexOf("</body>"));
-  const tags = [...body.matchAll(/<([a-z0-9-]+)([^>]*)>/gi)].map(([, tag, attrs]) => {
-    const cls = /\sclass="([^"]*)"/.exec(attrs)?.[1].trim().split(/\s+/).sort().join(".") ?? "";
-    const id = /\sid="([^"]*)"/.exec(attrs)?.[1] ?? "";
-    return `${tag.toLowerCase()}.${cls}#${id}`;
+const ATTR = /([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+const TAG = /<(\/?)([a-z][a-z0-9-]*)((?:\s+[^\s"'>/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*\/?>/gi;
+
+/**
+ * Hash of the body's element tree: opening and closing tags with their
+ * class list and id. Text, comments and every other attribute (src, alt,
+ * href, aria-*, data-*, style, poster, ...) are ignored.
+ */
+export function fingerprint(html) {
+  const start = html.indexOf("<body");
+  const end = html.lastIndexOf("</body>");
+  const body = html.slice(start, end === -1 ? undefined : end).replace(/<!--[\s\S]*?-->/g, "");
+  const tokens = [...body.matchAll(TAG)].map(([, closing, tag, attrs]) => {
+    if (closing) return `/${tag.toLowerCase()}`;
+    const values = Object.fromEntries(
+      [...attrs.matchAll(ATTR)].map(([, name, dq, sq, bare]) => [name.toLowerCase(), dq ?? sq ?? bare ?? ""])
+    );
+    const cls = (values.class ?? "").trim().split(/\s+/).filter(Boolean).sort().join(".");
+    return `${tag.toLowerCase()}.${cls}#${values.id ?? ""}`;
   });
-  return createHash("sha256").update(tags.join("\n")).digest("hex");
+  return createHash("sha256").update(tokens.join("\n")).digest("hex");
 }
 
+/** True when docs/ASSETS.md has a row for exactly this file name. */
+export function licenseListed(ledger, name) {
+  return ledger.includes(`\`${name}\``);
+}
+
+function main() {
 if (process.argv[2] === "--write-baseline") {
   const ref = process.argv[3];
   if (!ref) {
@@ -99,7 +117,7 @@ for (const path of walk(IMAGES_DIR)) {
   const bytes = statSync(join(ROOT, path)).size;
   if (/\.jpe?g$/i.test(name) && bytes > MAX_JPG) fail("size", `${name} ${bytes} > ${MAX_JPG}`);
   if (/\.mp4$/i.test(name) && bytes > MAX_MP4) fail("size", `${name} ${bytes} > ${MAX_MP4}`);
-  if (name !== "favicon.svg" && !ledger.includes(name)) fail("license", `${name} missing from docs/ASSETS.md`);
+  if (name !== "favicon.svg" && !licenseListed(ledger, name)) fail("license", `${name} missing from docs/ASSETS.md`);
 }
 
 if (failures.length) {
@@ -108,3 +126,6 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("All rebrand checks passed");
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) main();

@@ -66,7 +66,7 @@ Kelana/
 │   │   └── data.json     # Data file for all destination images
 │   └── images/           # All project-specific images/videos
 ├── scripts/
-│   └── check-rebrand.mjs # Guard: layout structure, brand strings, asset sizes and licenses
+│   └── check-rebrand.mjs # Guard: HTML structure, brand strings, asset sizes and licenses
 └── docs/
     ├── BRAND.md          # Brand guide (logo, palette, type, photography)
     ├── ASSETS.md         # Source, author and license of every image/video
@@ -76,4 +76,4 @@ Kelana/
 
 Run locally with `python3 -m http.server 5173` and open http://127.0.0.1:5173/ (the destination page needs http to fetch `data.json`).
 
-Check the brand and layout guard with `node scripts/check-rebrand.mjs` (Node 18+, no dependencies).
+Check the brand and structure guard with `node scripts/check-rebrand.mjs`, and test the guard itself with `node --test 'scripts/*.test.mjs'` (Node 18+, no dependencies).
