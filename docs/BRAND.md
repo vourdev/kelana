@@ -23,7 +23,7 @@ All colors are tokens in `assets/css/style.css` `:root`. Don't hard-code brand c
 | `--color-background-secondary` | `#F6F2EA` sand | Alternate sections |
 | `--color-text-primary` | `#142320` | Headings, body |
 | `--color-text-secondary` | `#4B5754` | Supporting copy |
-| `--color-muted` | `#8A948F` | Placeholders and icons only (not body text) |
+| `--color-muted` | `#68736E` | Placeholders and icons |
 | `--color-border` / `--color-border-strong` | `#DDE3DE` / `#C9D3CD` | Dividers, hovered FAQ items |
 | `--color-chip` | `#EEF1EC` | Filter chips |
 | `--color-star` | `#E8A33D` | Rating stars |
@@ -38,7 +38,8 @@ Contrast (WCAG 2.x):
 | Text primary on white / on sand | 16.27:1 / 14.57:1 |
 | Text secondary on white / on sand | 7.53:1 / 6.74:1 |
 | Accent on sand | 4.69:1 |
-| Muted on white (placeholder only) | 3.13:1 |
+| Muted on white / on sand (placeholders) | 4.92:1 / 4.41:1 |
+| White nav links over the hero video (95th-percentile backdrop) | ≥ 5.3:1 |
 
 ## Type
 
