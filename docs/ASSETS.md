@@ -23,6 +23,9 @@ Stock comes from [Pexels](https://www.pexels.com/license/): free for commercial 
 
 | File | Subject | Source URL | Author | License |
 |---|---|---|---|---|
+| `hero-video.mp4` | Aerial footage of a turquoise lake among mountains, Skardu, Pakistan (12 s, 1920×1080, re-encoded, no audio) | https://www.pexels.com/video/drone-footage-of-boats-on-a-lake-in-the-mountains-15405311/ | Hamza Awan | Pexels License (free commercial use, no attribution required) |
+| `hero-poster.jpg` | First frame of `hero-video.mp4` | https://www.pexels.com/video/drone-footage-of-boats-on-a-lake-in-the-mountains-15405311/ | Hamza Awan | Pexels License (free commercial use, no attribution required) |
+| `social-preview.jpg` | 1200×630 frame of `hero-video.mp4` at 4 s | https://www.pexels.com/video/drone-footage-of-boats-on-a-lake-in-the-mountains-15405311/ | Hamza Awan | Pexels License (free commercial use, no attribution required) |
 
 ## Generated images
 
